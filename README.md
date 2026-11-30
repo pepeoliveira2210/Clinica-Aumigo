@@ -32,13 +32,13 @@ Abra o endereço mostrado pelo Vite (geralmente `http://localhost:5173`). Teste 
 
 Os dados de nome, telefone, e-mail e endereço exibidos na interface são **fictícios**. Substitua-os antes de usar em uma clínica real.
 
-## 3. MySQL e Vercel
+## 3. MySQL/TiDB Cloud e Vercel
 
-O React roda no navegador. As credenciais do MySQL ficam **somente nas funções da API** em `api/`; nunca use senha do banco em variáveis `VITE_`.
+O React roda no navegador. As credenciais do MySQL ou TiDB Cloud ficam **somente nas funções da API** em `api/`; nunca use senha do banco em variáveis `VITE_`.
 
 1. Execute `database/schema.sql` em um banco MySQL **vazio**. O script cria 11 tabelas e inclui dados fictícios para as páginas. Ele não migra a versão antiga de duas tabelas e falha se essas tabelas já existem; faça backup e planeje a migração antes de aplicá-lo a um banco com dados. Execute uma única vez.
-2. Use uma instância de MySQL acessível pela Vercel quando publicar; um MySQL apenas em `localhost` no seu computador não estará acessível ao site publicado.
-3. No painel da Vercel, configure `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` e `VITE_USE_API=true`.
+2. Use uma instância de MySQL ou TiDB Cloud acessível pela Vercel quando publicar; um banco apenas em `localhost` no seu computador não estará acessível ao site publicado.
+3. Configure na Vercel as variáveis `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD` e `MYSQL_DATABASE`, ou conecte a integração TiDB Cloud, que fornece `TIDB_HOST`, `TIDB_PORT`, `TIDB_USER`, `TIDB_PASSWORD` e `TIDB_DATABASE`. A API aceita os dois conjuntos. Defina também `VITE_USE_API=true`.
 4. Em **Build and Deployment**, use framework Vite, comando `npm run build` e pasta de saída `dist`.
 5. Em ambiente local, use `vercel dev` com essas variáveis se quiser testar as funções. `npm run dev` roda somente o frontend e permanece no modo demonstrativo enquanto `VITE_USE_API` não for `true`.
 
